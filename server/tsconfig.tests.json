@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig",
+  "compilerOptions": {
+    "outDir": "../.tmp-tests",
+    "rootDir": "../",
+    "module": "commonjs",
+    "target": "ES2020",
+    "types": ["node"],
+    "declaration": false
+  },
+  "include": [
+    "./src/**/*.test.ts"
+  ]
+}

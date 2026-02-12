@@ -1,0 +1,81 @@
+{
+  "version": "0.1.0",
+  "keywords": [
+    "strapi",
+    "strapi-plugin",
+    "content-manager",
+    "layout",
+    "sync"
+  ],
+  "type": "commonjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "types": "./dist/admin/src/index.d.ts",
+      "source": "./admin/src/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "types": "./dist/server/src/index.d.ts",
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "strapi-plugin build",
+    "watch": "strapi-plugin watch",
+    "watch:link": "strapi-plugin watch:link",
+    "verify": "strapi-plugin verify",
+    "test:unit": "tsc -p server/tsconfig.tests.json && node --test $(find .tmp-tests/server/src -name '*.test.js' -print)",
+    "test:ts:front": "run -T tsc -p admin/tsconfig.json",
+    "test:ts:back": "run -T tsc -p server/tsconfig.json",
+    "test": "npm run test:unit",
+    "release:check": "npm run test && npm run build && npm run verify",
+    "prepublishOnly": "npm run release:check"
+  },
+  "dependencies": {
+    "@strapi/design-system": "^2.0.0-rc.30",
+    "@strapi/icons": "^2.0.0-rc.30",
+    "react-intl": "^7.0.0"
+  },
+  "devDependencies": {
+    "@strapi/strapi": "^5.36.0",
+    "@strapi/sdk-plugin": "^5.4.0",
+    "prettier": "^3.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.3.9",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@strapi/typescript-utils": "^5.36.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@strapi/strapi": "^5.36.0",
+    "@strapi/sdk-plugin": "^5.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.3.9"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "content-manager-layout-sync",
+    "displayName": "Content Manager Layout Sync",
+    "description": "Sync Content Manager field order from schema attribute order."
+  },
+  "name": "strapi-plugin-content-manager-layout-sync",
+  "description": "Strapi v5 plugin to sync Content Manager layouts from Content-Type Builder schema order.",
+  "license": "MIT",
+  "author": "Alexisrcc19 <alexis.c.correa19@gmail.com>"
+}
